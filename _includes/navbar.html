@@ -10,8 +10,6 @@
       {% assign current = page.url | remove: 'index.html' %}
       <a href="{{ '/' | relative_url }}" {% if current == '/' %}class="active"{% endif %}>./home</a>
       <a href="{{ '/posts/' | relative_url }}" {% if current contains '/posts' or page.layout == 'post' %}class="active"{% endif %}>./posts</a>
-      <a href="{{ '/about' | relative_url }}" {% if current contains '/about' %}class="active"{% endif %}>./about</a>
-      <a href="{{ '/feed.xml' | relative_url }}" title="RSS feed">rss</a>
-    </nav>
+      <a href="{{ '/about' | relative_url }}" {% if current contains '/about' %}class="active"{% endif %}>./about</a>    </nav>
   </div>
 </header>
