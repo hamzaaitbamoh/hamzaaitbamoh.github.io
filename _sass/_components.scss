@@ -50,7 +50,32 @@
 }
 
 // ---------- hero ----------
-.hero { margin-top: 3rem; }
+.hero { margin-top: 3rem; position: relative; z-index: 1; }
+
+.hero-banner {
+  position: relative;
+  height: 460px;
+  background-size: cover;
+  background-position: center 40%;
+  border-bottom: 1px solid $border;
+  // fade into the page + scanlines for the terminal vibe
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0, rgba(0, 0, 0, .12) 1px, transparent 1px, transparent 3px),
+      linear-gradient(180deg, rgba(10, 14, 20, .15) 0%, rgba(10, 14, 20, .25) 55%, $bg 100%);
+  }
+}
+
+// pull the terminal up so it overlaps the bottom of the banner
+.hero.has-banner { margin-top: -150px; }
+
+@media (max-width: $bp-md) {
+  .hero-banner { height: 260px; }
+  .hero.has-banner { margin-top: -70px; }
+}
 
 .hero-name {
   font-size: 2.3rem;

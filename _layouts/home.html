@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
-<section class="hero container">
+{% if page.background %}
+<div class="hero-banner" style="background-image: url('{{ page.background | relative_url }}')" role="img" aria-label="Plato and Aristotle at a desk with computers"></div>
+{% endif %}
+<section class="hero container{% if page.background %} has-banner{% endif %}">
   <div class="terminal">
     <div class="terminal-bar">
       <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
