@@ -52,29 +52,41 @@
 // ---------- hero ----------
 .hero { margin-top: 3rem; position: relative; z-index: 1; }
 
-.hero-banner {
-  position: relative;
-  height: 460px;
-  background-size: cover;
-  background-position: center 40%;
-  border-bottom: 1px solid $border;
-  // fade into the page + scanlines for the terminal vibe
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0; right: 0; bottom: 0; left: 0;
-    background:
-      repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0, rgba(0, 0, 0, .12) 1px, transparent 1px, transparent 3px),
-      linear-gradient(180deg, rgba(10, 14, 20, .15) 0%, rgba(10, 14, 20, .25) 55%, $bg 100%);
-  }
+// ---------- ASCII art banner ----------
+// 200 columns × 0.6em per char = 120em wide → scale font to the viewport
+.ascii-wrap {
+  overflow: hidden;
+  padding-top: 1.5rem;
+  // fade out at the edges and bottom
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.ascii-banner {
+  margin: 0 auto;
+  width: max-content;
+  font-family: $font-mono;
+  font-size: .82vw;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  user-select: none;
+  background: linear-gradient(90deg, darken($accent, 18%) 0%, $accent 35%, $accent-2 65%, darken($accent-2, 18%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+@media (min-width: 1100px) {
+  .ascii-banner { font-size: 9px; }
 }
 
 // pull the terminal up so it overlaps the bottom of the banner
-.hero.has-banner { margin-top: -150px; }
+.hero.has-banner { margin-top: -110px; }
 
 @media (max-width: $bp-md) {
-  .hero-banner { height: 260px; }
-  .hero.has-banner { margin-top: -70px; }
+  .hero.has-banner { margin-top: -30px; }
 }
 
 .hero-name {

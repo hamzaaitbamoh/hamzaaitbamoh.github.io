@@ -31,6 +31,15 @@ background: "/img/posts/cover.jpg" # optional cover image
 
 Put the post's images in `img/posts/<post-name>/` and reference them as `/img/posts/<post-name>/file.png`.
 
+## ASCII banner
+
+The home page banner is `_includes/ascii-art.txt`, generated from `img/original.jpg`.
+To regenerate it (or use another picture), on Windows PowerShell:
+
+```powershell
+.\tools\to-ascii.ps1 -Image (Resolve-Path img\original.jpg).Path -Out _includes\ascii-art.txt -Cols 200 -CropTop 0.2 -CropBottom 0.9 -CharAspect 0.6
+```
+
 ## Layout
 
 ```
