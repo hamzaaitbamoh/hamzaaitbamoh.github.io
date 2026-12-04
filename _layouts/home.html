@@ -2,9 +2,14 @@
 layout: default
 ---
 {% if page.background %}
-<div class="hero-banner" style="background-image: url('{{ page.background | relative_url }}')" role="img" aria-label="Plato and Aristotle at a desk with computers"></div>
+<div class="bg-fixed" aria-hidden="true">
+  <div class="bg-photo" style="background-image: url('{{ page.background | relative_url }}')"></div>
+  <div class="bg-tint"></div>
+  <div class="bg-fx"></div>
+  <div class="bg-beam"></div>
+</div>
 {% endif %}
-<section class="hero container{% if page.background %} has-banner{% endif %}">
+<section class="hero container">
   <div class="terminal">
     <div class="terminal-bar">
       <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -28,12 +33,14 @@ layout: default
 </section>
 
 <section class="container section">
-  <h2 class="section-title"><span class="accent">#</span> latest_posts</h2>
-  {{ content }}
-  <ul class="post-list">
-    {% for post in site.posts limit: 6 %}
-      {% include post-row.html post=post %}
-    {% endfor %}
-  </ul>
-  <a class="btn" href="{{ '/posts/' | relative_url }}">cd ./posts <span aria-hidden="true">→</span></a>
+  <div class="glass posts-panel">
+    <h2 class="section-title"><span class="accent">#</span> latest_posts</h2>
+    {{ content }}
+    <ul class="post-list">
+      {% for post in site.posts limit: 6 %}
+        {% include post-row.html post=post %}
+      {% endfor %}
+    </ul>
+    <a class="btn" href="{{ '/posts/' | relative_url }}">cd ./posts <span aria-hidden="true">→</span></a>
+  </div>
 </section>
