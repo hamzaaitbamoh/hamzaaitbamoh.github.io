@@ -1,59 +1,40 @@
 ---
 layout: default
 ---
-
-<!-- Page Header -->
-{% if page.background %}
-<header class="masthead"
-  style="background-image: url('{{ page.background | prepend: site.baseurl | replace: '//', '/' }}')">
-  {% else %}
-  <header class="masthead">
-    {% endif %}
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-md-10 mx-auto">
-          <div class="post-heading">
-            <h1>{{ page.title }}</h1>
-            {% if page.subtitle %}
-            <h2 class="subheading">{{ page.subtitle }}</h2>
-            {% endif %}
-            <span class="meta">Posted by
-              <a href="#">{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</a>
-              on {{ page.date | date: '%B %d, %Y' }} &middot; {% include read_time.html
-              content=page.content %}
-            </span>
-          </div>
-        </div>
-      </div>
+<article class="container post">
+  <header class="post-header">
+    <p class="crumb"><span class="accent">~</span>/posts/{{ page.slug }}</p>
+    <h1 class="post-title">{{ page.title | strip }}</h1>
+    {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      <span class="sep">·</span>{% include read_time.html content=content %}
+      {% for t in page.tags %}<a class="tag" href="{{ '/posts/' | relative_url }}#{{ t }}">#{{ t }}</a>{% endfor %}
     </div>
   </header>
 
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
+  {% if page.background %}
+  <figure class="post-cover">
+    <img src="{{ page.background | relative_url }}" alt="" loading="eager">
+  </figure>
+  {% endif %}
 
-        {{ content }}
-
-        <hr>
-
-        <div class="clearfix">
-
-          {% if page.previous.url %}
-          <a class="btn btn-primary float-left"
-            href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip"
-            data-placement="top" title="{{ page.previous.title }}">&larr; Previous<span class="d-none d-md-inline">
-              Post</span></a>
-          {% endif %}
-          {% if page.next.url %}
-          <a class="btn btn-primary float-right" href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}"
-            data-toggle="tooltip" data-placement="top" title="{{ page.next.title }}">Next<span
-              class="d-none d-md-inline">
-              Post</span> &rarr;</a>
-          {% endif %}
-
-        </div>
-
-      </div>
-    </div>
+  <div class="prose">
+    {{ content }}
   </div>
+
+  <nav class="post-nav" aria-label="More posts">
+    {% if page.previous.url %}
+    <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}">
+      <span class="muted">&larr; prev</span>
+      <span>{{ page.previous.title | strip }}</span>
+    </a>
+    {% else %}<span></span>{% endif %}
+    {% if page.next.url %}
+    <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
+      <span class="muted">next &rarr;</span>
+      <span>{{ page.next.title | strip }}</span>
+    </a>
+    {% endif %}
+  </nav>
+</article>

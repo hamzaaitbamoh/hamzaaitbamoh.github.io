@@ -1,7 +1,8 @@
 ---
 layout: post
-title: "Exploit education phoenix | stack Zero"
+title: "Exploit Education Phoenix | Stack Zero"
 subtitle: "Overwrite something we shouldn't, Oops"
+tags: [binary-exploitation, phoenix]
 date: 2022-10-20 23:45:13 -0400
 background: "/img/posts/Pheonix.jpg"
 ---

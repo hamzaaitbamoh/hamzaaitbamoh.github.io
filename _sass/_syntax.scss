@@ -1,0 +1,32 @@
+// Rouge syntax highlighting — dark "ayu-mirage"-ish palette
+.highlight {
+  color: $text;
+  .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: #5c6773; font-style: italic; } // comments
+  .err { color: $danger; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kv { color: #ff8f40; }                    // keywords
+  .kt { color: #59c2ff; }                                                // types
+  .o, .ow { color: #f29668; }                                            // operators
+  .p { color: #b3b1ad; }                                                 // punctuation
+  .cp, .cpf { color: #e6b673; font-style: normal; }                      // preprocessor
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .s1, .ss { color: #aad94c; } // strings
+  .sr { color: #95e6cb; }                                                // regex
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: #d2a6ff; }              // numbers
+  .na { color: #ffb454; }                                                // attributes
+  .nb, .bp { color: #f07178; }                                           // builtins
+  .nc, .nn { color: #59c2ff; }                                           // classes / namespaces
+  .no { color: #d2a6ff; }                                                // constants
+  .nd { color: #e6b673; }                                                // decorators
+  .ne { color: #f07178; }                                                // exceptions
+  .nf, .fm { color: #ffb454; }                                           // functions
+  .nl { color: #39bae6; }                                                // labels
+  .nt { color: #39bae6; }                                                // tags
+  .nv, .vc, .vg, .vi, .vm { color: #f07178; }                            // variables
+  .gd { color: #f07178; background: rgba(240, 113, 120, .1); }           // diff -
+  .gi { color: #aad94c; background: rgba(170, 217, 76, .1); }            // diff +
+  .gh, .gu { color: #39bae6; font-weight: bold; }
+  .gp { color: $accent; user-select: none; }                             // shell prompt
+  .go { color: #8b96a5; }                                                // output
+  .ge { font-style: italic; }
+  .gs { font-weight: bold; }
+  .w  { color: inherit; }
+}

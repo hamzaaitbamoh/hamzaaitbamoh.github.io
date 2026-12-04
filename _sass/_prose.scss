@@ -1,0 +1,139 @@
+// Styles for rendered markdown content
+.prose {
+  overflow-wrap: break-word;
+
+  > *:first-child { margin-top: 0; }
+
+  h1, h2, h3, h4 {
+    margin: 2.4rem 0 .9rem;
+    scroll-margin-top: 80px;
+  }
+  h1 { font-size: 1.6rem; }
+  h2 {
+    font-size: 1.35rem;
+    &::before { content: "## "; color: $accent; opacity: .7; }
+  }
+  h3 {
+    font-size: 1.12rem;
+    &::before { content: "### "; color: $accent; opacity: .5; }
+  }
+  h4 { font-size: 1rem; color: $text; }
+
+  p, ul, ol, blockquote, table, pre, figure { margin: 0 0 1.3rem; }
+
+  ul, ol { padding-left: 1.4rem; }
+  li { margin: .3rem 0; }
+  ul li::marker { color: $accent; }
+  ol li::marker { color: $accent; font-family: $font-mono; font-size: .9em; }
+
+  strong { color: #fff; font-weight: 600; }
+
+  a {
+    color: $accent-2;
+    border-bottom: 1px solid rgba(57, 186, 230, .35);
+    &:hover { color: $accent; border-color: $accent; }
+  }
+
+  hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $border-hi, transparent);
+    margin: 2.5rem 0;
+  }
+
+  img {
+    display: block;
+    margin: 1.5rem auto;
+    border: 1px solid $border;
+    border-radius: $radius;
+    background: $surface;
+  }
+
+  blockquote {
+    margin-left: 0;
+    padding: .8rem 1.2rem;
+    border-left: 3px solid $accent;
+    background: $accent-dim;
+    border-radius: 0 $radius $radius 0;
+    color: $text;
+    p:last-child { margin-bottom: 0; }
+  }
+
+  // inline code
+  code {
+    font-family: $font-mono;
+    font-size: .86em;
+    color: $warn;
+    background: $surface-2;
+    border: 1px solid $border;
+    border-radius: 4px;
+    padding: .1em .35em;
+  }
+
+  // code blocks
+  pre {
+    position: relative;
+    background: #070a0f;
+    border: 1px solid $border;
+    border-radius: $radius;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-size: .84rem;
+    line-height: 1.6;
+    code { color: $text; background: none; border: 0; padding: 0; font-size: inherit; }
+  }
+
+  div.highlighter-rouge,
+  figure.highlight {
+    position: relative;
+    margin: 0 0 1.3rem;
+    pre { margin: 0; }
+  }
+
+  .code-lang {
+    position: absolute;
+    top: .45rem;
+    right: .6rem;
+    font-family: $font-mono;
+    font-size: .68rem;
+    color: $muted;
+    text-transform: lowercase;
+    pointer-events: none;
+    transition: opacity .15s ease;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: .4rem;
+    right: .5rem;
+    z-index: 2;
+    font-family: $font-mono;
+    font-size: .7rem;
+    color: $text-dim;
+    background: $surface-2;
+    border: 1px solid $border-hi;
+    border-radius: 4px;
+    padding: .15rem .5rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s ease;
+    &:hover { color: $accent; border-color: $accent; }
+    &.copied { color: $accent; }
+  }
+  div.highlighter-rouge:hover,
+  div.highlighter-rouge:focus-within {
+    .copy-btn { opacity: 1; }
+    .code-lang { opacity: 0; }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td { border: 1px solid $border; padding: .5rem .75rem; text-align: left; }
+  th { background: $surface-2; font-family: $font-mono; font-size: .82rem; color: #fff; }
+  tr:nth-child(even) td { background: rgba(255, 255, 255, .015); }
+}

@@ -1,25 +1,17 @@
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-  <div class="container">
-    <a class="navbar-brand" href="{{"/" | relative_url }}">{{ site.title | escape }}</a>
-    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
-      data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
-      aria-label="Toggle navigation">
-      Menu
-      <i class="fa fa-bars"></i>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+      <span class="prompt-user">{{ site.handle | default: 'root' }}</span><span class="prompt-sep">:</span><span class="prompt-path">~</span><span class="prompt-sign">$</span><span class="cursor" aria-hidden="true"></span>
+    </a>
+    <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarResponsive">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="{{"/" | relative_url }}">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{{"/about" | relative_url }}">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{{ "/posts" | relative_url }}">Posts</a>
-        </li>
-      </ul>
-    </div>
+    <nav id="site-nav" class="site-nav">
+      {% assign current = page.url | remove: 'index.html' %}
+      <a href="{{ '/' | relative_url }}" {% if current == '/' %}class="active"{% endif %}>./home</a>
+      <a href="{{ '/posts/' | relative_url }}" {% if current contains '/posts' or page.layout == 'post' %}class="active"{% endif %}>./posts</a>
+      <a href="{{ '/about' | relative_url }}" {% if current contains '/about' %}class="active"{% endif %}>./about</a>
+      <a href="{{ '/feed.xml' | relative_url }}" title="RSS feed">rss</a>
+    </nav>
   </div>
-</nav>
+</header>

@@ -1,7 +1,8 @@
 ---
 layout: post
-title: " HTB | Reverse Engineering | behind the scenes:"
+title: "HTB | Reverse Engineering | Behind the Scenes"
 subtitle: "UD2"
+tags: [reverse-engineering, htb]
 date: 2022-11-17 23:45:13 -0400
 background: "/img/posts/RE.jpg"
 ---

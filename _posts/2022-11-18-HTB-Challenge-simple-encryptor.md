@@ -1,7 +1,8 @@
 ---
 layout: post
-title: " HTB | Reverse Engineering | Simple encryption:"
+title: "HTB | Reverse Engineering | Simple Encryptor"
 subtitle: "Decryption with some C"
+tags: [reverse-engineering, htb]
 date: 2022-11-18 23:45:13 -0400
 background: "/img/posts/RE.jpg"
 ---

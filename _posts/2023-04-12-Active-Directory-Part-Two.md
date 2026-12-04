@@ -1,7 +1,8 @@
 ---
 layout: post
-title: " Windows Computer basics | Active Directory | Penetration Testing:"
+title: "Active Directory Pentesting | Part 2: Windows Computer Basics"
 subtitle: "Understand Windows Computers security"
+tags: [active-directory, pentest, windows]
 date: 2023-04-12 00:56:13 -0400
 background: "/img/posts/windowssec.png"
 ---

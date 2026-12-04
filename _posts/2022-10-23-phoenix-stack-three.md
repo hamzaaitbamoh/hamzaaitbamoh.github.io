@@ -1,7 +1,8 @@
 ---
 layout: post
-title: "Exploit education phoenix | stack Three"
+title: "Exploit Education Phoenix | Stack Three"
 subtitle: "Overwrite function pointers stored on the stack"
+tags: [binary-exploitation, phoenix]
 date: 2022-10-23 23:45:13 -0400
 background: "/img/posts/Pheonix.jpg"
 ---

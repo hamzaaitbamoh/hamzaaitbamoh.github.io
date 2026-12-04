@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Container Hardening"
+tags: [docker, containers, hardening]
 subtitle: "Why Your Docker Container Isn’t as Isolated as You Think (and How to Fix It)"
 date: 2025-04-07 23:45:13 -0400
 background: "/img/posts/docker-security.jpg"

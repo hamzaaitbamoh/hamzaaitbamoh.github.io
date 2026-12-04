@@ -1,7 +1,8 @@
 ---
 layout: post
-title: "Exploit education phoenix | stack Four"
+title: "Exploit Education Phoenix | Stack Four"
 subtitle: "Overwrite the saved instruction pointer"
+tags: [binary-exploitation, phoenix]
 date: 2022-10-25 23:45:13 -0400
 background: "/img/posts/Pheonix.jpg"
 ---

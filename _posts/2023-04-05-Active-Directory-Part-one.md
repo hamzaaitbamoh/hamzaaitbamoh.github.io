@@ -1,7 +1,8 @@
 ---
 layout: post
-title: " Domain controller basics | Active Directory | Penetration Testing:"
+title: "Active Directory Pentesting | Part 1: Domain Controller Basics"
 subtitle: "Understand Domain controller basics in an active directory environment"
+tags: [active-directory, pentest, windows]
 date: 2023-04-05 00:56:13 -0400
 background: "/img/posts/domsec.png"
 ---

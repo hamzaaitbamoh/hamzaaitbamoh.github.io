@@ -1,67 +1,36 @@
 ---
 layout: default
 ---
-
-<!-- Page Header -->
-{% if page.background %}
-<header class="masthead"
-  style="background-image: url('{{ page.background | prepend: site.baseurl | replace: '//', '/' }}')">
-  {% else %}
-  <header class="masthead">
-    {% endif %}
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-md-10 mx-auto">
-          <div class="page-heading">
-            <h1>{{ site.title }}</h1>
-            {% if site.description %}
-            <span class="subheading">{{ site.description }}</span>
-            {% endif %}
-          </div>
-        </div>
-      </div>
+<section class="hero container">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="terminal-title">{{ site.handle }} — zsh</span>
     </div>
-  </header>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-
-        {{ content }}
-
-        <!-- Home Post List -->
-        {% for post in site.posts limit : 5 %}
-
-        <article class="post-preview">
-          <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
-            <h2 class="post-title">{{ post.title }}</h2>
-            {% if post.subtitle %}
-            <h3 class="post-subtitle">{{ post.subtitle }}</h3>
-            {% else %}
-            <h3 class="post-subtitle">{{ post.excerpt | strip_html | truncatewords: 15 }}</h3>
-            {% endif %}
-          </a>
-          <p class="post-meta">Posted by
-            {% if post.author %}
-            {{ post.author }}
-            {% else %}
-            {{ site.author }}
-            {% endif %}
-            on
-            {{ post.date | date: '%B %d, %Y' }} &middot; {% include read_time.html content=post.content %}
-          </p>
-        </article>
-
-        <hr>
-
-        {% endfor %}
-
-        <!-- Pager -->
-        <div class="clearfix">
-          <a class="btn btn-primary float-right" href="{{" /posts" | relative_url }}">View All Posts &rarr;</a>
-        </div>
-
-      </div>
+    <div class="terminal-body">
+      <p><span class="ps1">$</span> whoami</p>
+      <h1 class="hero-name">{{ site.author }}</h1>
+      <p><span class="ps1">$</span> cat focus.txt</p>
+      <p class="hero-desc">{{ site.description }}</p>
+      <p><span class="ps1">$</span> ls ./topics</p>
+      <p class="hero-topics">
+        {%- assign all_tags = site.tags | sort -%}
+        {%- for t in all_tags -%}
+        <a class="tag" href="{{ '/posts/' | relative_url }}#{{ t[0] }}">{{ t[0] }}/</a>
+        {%- endfor -%}
+      </p>
+      <p><span class="ps1">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
   </div>
+</section>
+
+<section class="container section">
+  <h2 class="section-title"><span class="accent">#</span> latest_posts</h2>
+  {{ content }}
+  <ul class="post-list">
+    {% for post in site.posts limit: 6 %}
+      {% include post-row.html post=post %}
+    {% endfor %}
+  </ul>
+  <a class="btn" href="{{ '/posts/' | relative_url }}">cd ./posts <span aria-hidden="true">→</span></a>
+</section>

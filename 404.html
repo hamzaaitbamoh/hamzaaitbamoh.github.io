@@ -1,0 +1,20 @@
+---
+layout: default
+title: Not found
+permalink: /404.html
+sitemap: false
+---
+<section class="container notfound">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="terminal-title">error</span>
+    </div>
+    <div class="terminal-body">
+      <p><span class="ps1">$</span> cat <span id="nf-path">this-page</span></p>
+      <p class="err">cat: No such file or directory (404)</p>
+      <p><span class="ps1">$</span> cd <a href="{{ '/' | relative_url }}">~</a> &nbsp;or&nbsp; ls <a href="{{ '/posts/' | relative_url }}">./posts</a></p>
+    </div>
+  </div>
+</section>
+<script>document.getElementById('nf-path').textContent = location.pathname;</script>
