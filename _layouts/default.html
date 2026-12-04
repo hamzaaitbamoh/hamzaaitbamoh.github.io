@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en' }}">
 {% include head.html %}
-<body class="{{ page.layout }}">
+<body class="{{ page.layout }}{% if page.background and page.layout != 'post' %} has-bg{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% include navbar.html %}
   <main id="main" class="site-main">

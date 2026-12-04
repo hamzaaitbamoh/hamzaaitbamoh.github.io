@@ -1,13 +1,16 @@
 ---
 layout: default
 ---
+{% if page.background %}{% include bg-fixed.html image=page.background %}{% endif %}
 <article class="container page">
-  <header class="page-header">
-    <p class="crumb"><span class="accent">~</span>{{ page.url | remove: 'index.html' | remove: '.html' }}</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-  </header>
-  <div class="prose">
-    {{ content }}
+  <div class="{% if page.background %}glass page-panel{% endif %}">
+    <header class="page-header">
+      <p class="crumb"><span class="accent">~</span>{{ page.url | remove: 'index.html' | remove: '.html' }}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
   </div>
 </article>

@@ -2,6 +2,7 @@
 layout: page
 title: About
 description: IT & cybersecurity — learning, breaking, and documenting.
+background: /img/bg-about.jpg
 ---
 
 ## Hey there!

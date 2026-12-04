@@ -2,12 +2,7 @@
 layout: default
 ---
 {% if page.background %}
-<div class="bg-fixed" aria-hidden="true">
-  <div class="bg-photo" style="background-image: url('{{ page.background | relative_url }}')"></div>
-  <div class="bg-tint"></div>
-  <div class="bg-fx"></div>
-  <div class="bg-beam"></div>
-</div>
+{% include bg-fixed.html image=page.background %}
 {% endif %}
 <section class="hero container">
   <div class="terminal">
