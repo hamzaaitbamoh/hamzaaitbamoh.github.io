@@ -131,50 +131,6 @@
   .post-row:hover { background: rgba(255, 255, 255, .03); }
 }
 
-// "natural" variant: keep the image's own colours, just darken it.
-// Fit to height (portrait art stays sharp) and fade the sides into the page.
-.bg-natural {
-  background: #05080c;
-  .bg-tint { display: none; }
-  // box sized to a portrait image (~9:16) so the mask fades the image's own edges
-  .bg-photo {
-    top: 0; bottom: 0; right: auto;
-    left: 50%;
-    width: calc(100vh * 0.5625);
-    transform: translateX(-50%);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    filter: brightness(.6) saturate(1.1);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  }
-  .bg-fx {
-    background:
-      radial-gradient(ellipse at center, rgba(5, 8, 12, 0) 40%, rgba(5, 8, 12, .8) 100%),
-      repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0, rgba(0, 0, 0, .22) 1px, transparent 1px, transparent 3px);
-  }
-}
-
-@media (max-aspect-ratio: 3/4) {
-  .bg-natural .bg-photo {
-    left: 0;
-    right: 0;
-    width: auto;
-    transform: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-// posts over a background: more opaque so long text stays easy to read
-.post-panel {
-  margin-top: 10vh;
-  padding: .5rem 2.4rem 2.4rem;
-  background: rgba(10, 14, 20, .86);
-  .post-header { margin-top: 1.8rem; }
-}
-
 .page-panel {
   margin-top: 12vh;
   padding: .5rem 2.2rem 2.2rem;
@@ -187,7 +143,6 @@
   .has-bg .hero { margin-top: 8vh; }
   .posts-panel { padding: 1.1rem 1.1rem 1.4rem; }
   .page-panel { margin-top: 5vh; padding: .2rem 1.2rem 1.4rem; }
-  .post-panel { margin-top: 4vh; padding: .2rem 1.1rem 1.4rem; }
 }
 
 .hero-name {

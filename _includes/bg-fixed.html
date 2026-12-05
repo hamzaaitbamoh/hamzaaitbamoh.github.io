@@ -1,8 +1,5 @@
-{%- comment -%}
-Fixed full-page background. Usage: {% include bg-fixed.html image=... style=... %}
-style: (empty) = mono + green tint; "natural" = keep the image's own colours, just darkened
-{%- endcomment -%}
-<div class="bg-fixed{% if include.style == 'natural' %} bg-natural{% endif %}" aria-hidden="true">
+{%- comment -%}Fixed, tinted full-page background. Usage: {% include bg-fixed.html image=page.background %}{%- endcomment -%}
+<div class="bg-fixed" aria-hidden="true">
   <div class="bg-photo" style="background-image: url('{{ include.image | relative_url }}')"></div>
   <div class="bg-tint"></div>
   <div class="bg-fx"></div>

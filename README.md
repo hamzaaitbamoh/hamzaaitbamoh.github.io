@@ -26,14 +26,8 @@ subtitle: "One-line summary shown under the title"
 date: 2026-12-04 10:00:00 +0000
 tags: [docker, hardening]          # used for the filter on /posts
 background: "/img/posts/cover.jpg" # optional cover image
+cover_position: "center 30%"       # optional: which part of the cover to show
 ---
-```
-
-Instead of a cover, a post can use a full-page fixed background:
-
-```yaml
-page_background: /img/posts/<post-name>/bg.jpg
-background_style: natural   # keep the image's colours; omit for the green-tinted look
 ```
 
 Put the post's images in `img/posts/<post-name>/` and reference them as `/img/posts/<post-name>/file.png`.

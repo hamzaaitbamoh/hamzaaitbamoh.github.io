@@ -3,9 +3,8 @@ title: "Spanning Tree, Part 1: What Default STP Actually Does to Your Network"
 subtitle: "No tuning, no config: watching default STP pick a root, block ports and reconverge in a PNETLab lab"
 date: 2026-12-05 00:00:00 +0000
 tags: [networking, stp, cisco]
-page_background: /img/posts/stp-1/bg-stp.jpg   # full-page fixed background
-background_style: natural                      # keep the image's own colours
-image: /img/posts/stp-1/bg-stp.jpg             # social preview
+background: "/img/posts/stp-1/bg-stp.jpg"
+cover_position: "center 32%"
 ---
 
 ## Why I'm writing this series
