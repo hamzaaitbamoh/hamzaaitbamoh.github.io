@@ -15,15 +15,36 @@ layout: default
       <h1 class="hero-name">{{ site.author }}</h1>
       <p><span class="ps1">$</span> cat focus.txt</p>
       <p class="hero-desc">{{ site.description }}</p>
-      <p><span class="ps1">$</span> ls ./topics</p>
+      <p><span class="ps1">$</span> ls ./sections</p>
       <p class="hero-topics">
-        {%- assign all_tags = site.tags | sort -%}
-        {%- for t in all_tags -%}
-        <a class="tag" href="{{ '/posts/' | relative_url }}#{{ t[0] }}">{{ t[0] }}/</a>
+        {%- for s in site.data.sections -%}
+        <a class="tag" href="{{ '/posts/' | relative_url }}#{{ s.id }}">{{ s.id }}/</a>
         {%- endfor -%}
       </p>
       <p><span class="ps1">$</span> <span class="cursor" aria-hidden="true"></span></p>
     </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-cards">
+    {%- for s in site.data.sections %}
+    {%- assign items = site.posts | where: "section", s.id %}
+    {%- if items.size > 0 %}
+    {%- assign latest = items | first %}
+    <div class="glass section-card">
+      <a class="section-card-head" href="{{ '/posts/' | relative_url }}#{{ s.id }}">
+        <span class="accent">./</span>{{ s.id }}
+        <span class="count">{{ items.size }} post{% if items.size != 1 %}s{% endif %}</span>
+      </a>
+      <p class="section-card-desc">{{ s.desc }}</p>
+      <p class="section-card-latest">
+        <span class="muted">latest &rarr;</span>
+        <a href="{{ latest.url | relative_url }}">{{ latest.title | strip }}</a>
+      </p>
+    </div>
+    {%- endif %}
+    {%- endfor %}
   </div>
 </section>
 

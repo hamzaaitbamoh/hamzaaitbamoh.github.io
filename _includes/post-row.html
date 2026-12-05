@@ -1,5 +1,5 @@
 {%- assign p = include.post -%}
-<li class="post-row" data-tags="{{ p.tags | join: ' ' }}">
+<li class="post-row" data-tags="{{ p.tags | join: ' ' }}" data-section="{{ p.section }}">
   <time class="post-row-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time>
   <div class="post-row-body">
     <a class="post-row-title" href="{{ p.url | relative_url }}">{{ p.title | strip }}</a>

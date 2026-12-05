@@ -41,37 +41,57 @@
     block.appendChild(btn);
   });
 
-  // ---- posts page: tag filter (deep-linkable via #tag) ----
-  var buttons = document.querySelectorAll('.tag-btn');
-  if (buttons.length) {
-    var applyFilter = function (tag) {
-      var found = false;
-      buttons.forEach(function (b) {
-        var match = b.getAttribute('data-filter') === tag;
-        b.classList.toggle('active', match);
-        if (match) found = true;
-      });
-      if (!found) {
-        tag = 'all';
-        buttons[0].classList.add('active');
-      }
+  // ---- posts page: section tabs + tag filter (deep-linkable via #section or #tag) ----
+  var tabs = document.querySelectorAll('.section-tab');
+  var tagBtns = document.querySelectorAll('.tag-btn');
+  if (tabs.length || tagBtns.length) {
+    var state = { section: 'all', tag: 'all' };
+    var has = function (list, attr, val) {
+      return Array.prototype.some.call(list, function (b) { return b.getAttribute(attr) === val; });
+    };
+
+    var render = function () {
+      tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-section') === state.section); });
+      tagBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === state.tag); });
       document.querySelectorAll('.post-row').forEach(function (row) {
         var tags = (row.getAttribute('data-tags') || '').split(' ');
-        row.classList.toggle('hidden', tag !== 'all' && tags.indexOf(tag) === -1);
+        var okSec = state.section === 'all' || row.getAttribute('data-section') === state.section;
+        var okTag = state.tag === 'all' || tags.indexOf(state.tag) !== -1;
+        row.classList.toggle('hidden', !(okSec && okTag));
       });
-      document.querySelectorAll('.year-group').forEach(function (g) {
+      document.querySelectorAll('.section-group').forEach(function (g) {
         g.classList.toggle('hidden', !g.querySelector('.post-row:not(.hidden)'));
       });
     };
 
-    buttons.forEach(function (b) {
+    var setHash = function (val) {
+      history.replaceState(null, '', val === 'all' ? location.pathname : '#' + val);
+    };
+
+    tabs.forEach(function (b) {
       b.addEventListener('click', function () {
-        var tag = b.getAttribute('data-filter');
-        history.replaceState(null, '', tag === 'all' ? location.pathname : '#' + tag);
-        applyFilter(tag);
+        state.section = b.getAttribute('data-section');
+        state.tag = 'all';
+        setHash(state.section);
+        render();
+      });
+    });
+    tagBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.tag = b.getAttribute('data-filter');
+        setHash(state.tag !== 'all' ? state.tag : state.section);
+        render();
       });
     });
 
-    applyFilter(decodeURIComponent(location.hash.slice(1)) || 'all');
+    var fromHash = function () {
+      var h = decodeURIComponent(location.hash.slice(1));
+      state = { section: 'all', tag: 'all' };
+      if (h && has(tabs, 'data-section', h)) state.section = h;
+      else if (h && has(tagBtns, 'data-filter', h)) state.tag = h;
+      render();
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 })();

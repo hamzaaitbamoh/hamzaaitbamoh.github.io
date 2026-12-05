@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="container post">
   <header class="post-header">
-    <p class="crumb"><span class="accent">~</span>/posts/{{ page.slug }}</p>
+    <p class="crumb"><span class="accent">~</span>/posts/{% if page.section %}<a href="{{ '/posts/' | relative_url }}#{{ page.section }}">{{ page.section }}</a>/{% endif %}{{ page.slug }}</p>
     <h1 class="post-title">{{ page.title | strip }}</h1>
     {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
     <div class="post-meta">
@@ -18,6 +18,8 @@ layout: default
     <img src="{{ page.background | relative_url }}" alt="" loading="eager"{% if page.cover_position %} style="object-position: {{ page.cover_position }}"{% endif %}>
   </figure>
   {% endif %}
+
+  {% if page.series %}{% include series-box.html %}{% endif %}
 
   <div class="prose">
     {{ content }}

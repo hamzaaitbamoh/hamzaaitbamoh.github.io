@@ -3,6 +3,7 @@ layout: post
 title: "HTB | Reverse Engineering | Behind the Scenes"
 subtitle: "UD2"
 tags: [reverse-engineering, htb]
+section: offensive
 date: 2022-11-17 23:45:13 -0400
 background: "/img/posts/RE.jpg"
 ---
