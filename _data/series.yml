@@ -1,7 +1,0 @@
-# Multi-part series. A post joins one with `series: <id>`; parts are ordered by date.
-stp:
-  name: Spanning Tree
-phoenix:
-  name: Exploit Education Phoenix
-ad:
-  name: Active Directory Pentesting

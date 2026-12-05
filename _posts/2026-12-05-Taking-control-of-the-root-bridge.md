@@ -3,8 +3,6 @@ title: "Spanning Tree, Part 2: Taking Control of the Root Bridge"
 subtitle: "VLANs, PVST+ and root primary/secondary: putting the root where it belongs and making every uplink carry traffic"
 date: 2026-12-05 12:00:00 +0000
 tags: [networking, stp, cisco]
-section: networking
-series: stp
 background: "/img/posts/stp-1/bg-stp.jpg"
 cover_position: "center 60%"
 ---

@@ -3,8 +3,6 @@ title: "Spanning Tree, Part 3: Path Tuning with Cost and Port-Priority"
 subtitle: "The root is fixed, now bend the paths around it: port cost, port priority, and why the second one is set on the other switch"
 date: 2026-12-05 18:00:00 +0000
 tags: [networking, stp, cisco]
-section: networking
-series: stp
 background: "/img/posts/stp-1/bg-stp.jpg"
 cover_position: "center 85%"
 ---

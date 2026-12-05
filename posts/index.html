@@ -1,49 +1,24 @@
 ---
 layout: page
 title: Posts
-description: All write-ups, grouped by section. Filter by section or by tag.
+description: All write-ups — filter by topic or browse by year.
 ---
-<div class="section-tabs" role="tablist" aria-label="Filter posts by section">
-  <button class="section-tab active" data-section="all">all <span class="count">{{ site.posts.size }}</span></button>
-  {%- for s in site.data.sections %}
-  {%- assign n = site.posts | where: "section", s.id | size %}
-  {%- if n > 0 %}
-  <button class="section-tab" data-section="{{ s.id }}">{{ s.id }} <span class="count">{{ n }}</span></button>
-  {%- endif %}
-  {%- endfor %}
-</div>
-
 {%- assign all_tags = site.tags | sort -%}
 <div class="filter" role="toolbar" aria-label="Filter posts by tag">
-  <button class="tag-btn active" data-filter="all">#all</button>
+  <button class="tag-btn active" data-filter="all">all <span class="count">{{ site.posts.size }}</span></button>
   {%- for t in all_tags %}
-  <button class="tag-btn" data-filter="{{ t[0] }}">#{{ t[0] }} <span class="count">{{ t[1].size }}</span></button>
+  <button class="tag-btn" data-filter="{{ t[0] }}">{{ t[0] }} <span class="count">{{ t[1].size }}</span></button>
   {%- endfor %}
 </div>
 
-{% for s in site.data.sections %}
-{%- assign items = site.posts | where: "section", s.id -%}
-{%- if items.size > 0 %}
-<section class="section-group" id="section-{{ s.id }}" data-section="{{ s.id }}">
-  <h2 class="section-head">{{ s.name }} <span class="count">{{ items.size }}</span></h2>
-  <p class="section-desc">{{ s.desc }}</p>
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in by_year %}
+<section class="year-group">
+  <h2 class="year">{{ year.name }}</h2>
   <ul class="post-list">
-    {% for post in items %}
+    {% for post in year.items %}
       {% include post-row.html post=post %}
     {% endfor %}
   </ul>
 </section>
-{%- endif %}
 {% endfor %}
-
-{%- assign others = site.posts | where_exp: "p", "p.section == nil" -%}
-{%- if others.size > 0 %}
-<section class="section-group" data-section="other">
-  <h2 class="section-head">Other <span class="count">{{ others.size }}</span></h2>
-  <ul class="post-list">
-    {% for post in others %}
-      {% include post-row.html post=post %}
-    {% endfor %}
-  </ul>
-</section>
-{%- endif %}

@@ -3,8 +3,6 @@ layout: post
 title: "Active Directory Pentesting | Part 1: Domain Controller Basics"
 subtitle: "Understand Domain controller basics in an active directory environment"
 tags: [active-directory, pentest, windows]
-section: offensive
-series: ad
 date: 2023-04-05 00:56:13 -0400
 background: "/img/posts/domsec.png"
 ---

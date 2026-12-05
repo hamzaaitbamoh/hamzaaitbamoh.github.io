@@ -3,8 +3,6 @@ title: "Spanning Tree, Part 4: Edge Features and Rapid PVST+"
 subtitle: "PortFast, BPDU Guard, UplinkFast, then Rapid PVST+: from 30-second outages to a single lost ping"
 date: 2026-12-05 19:00:00 +0000
 tags: [networking, stp, cisco]
-section: networking
-series: stp
 background: "/img/posts/stp-1/bg-stp.jpg"
 cover_position: "center 15%"
 ---

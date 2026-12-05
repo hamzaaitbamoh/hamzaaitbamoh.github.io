@@ -2,7 +2,6 @@
 layout: post
 title: "Kubernetes PKI and Security Architecture"
 tags: [kubernetes, pki, rbac]
-section: cloud
 subtitle: "From Component Certificates to User Access and RBAC — explored through Minikube"
 date: 2025-10-25 23:00:13 -0400
 background: "/img/posts/cover.jpg"
