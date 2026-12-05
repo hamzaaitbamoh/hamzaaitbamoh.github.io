@@ -1,7 +1,9 @@
 ---
 layout: default
 ---
+{% if page.page_background %}{% include bg-fixed.html image=page.page_background style=page.background_style %}{% endif %}
 <article class="container post">
+  <div class="{% if page.page_background %}glass post-panel{% endif %}">
   <header class="post-header">
     <p class="crumb"><span class="accent">~</span>/posts/{{ page.slug }}</p>
     <h1 class="post-title">{{ page.title | strip }}</h1>
@@ -37,4 +39,5 @@ layout: default
     </a>
     {% endif %}
   </nav>
+  </div>
 </article>
