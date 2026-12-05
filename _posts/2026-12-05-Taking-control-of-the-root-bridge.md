@@ -305,6 +305,6 @@ Looking back at the client: a big part of their problem was that the root wasn't
 
 ## Next up
 
-In Part 3, we stop letting tie-breakers decide for us. Choosing the root is only half the job: once it's in place, STP still picks root ports and blocked ports on its own, using path cost and, when there's a tie, port ID. We'll look at **path tuning** with **port cost** and **port priority**: forcing which uplink becomes the root port, deciding which of two parallel links gets blocked, and understanding which switch each command actually has an effect on (spoiler: port-priority is set on the upstream side, not where you'd expect).
+In [Part 3]({% post_url 2026-12-05-path-tuning-cost-and-port-priority %}), we stop letting tie-breakers decide for us. Choosing the root is only half the job: once it's in place, STP still picks root ports and blocked ports on its own, using path cost and, when there's a tie, port ID. We'll look at **path tuning** with **port cost** and **port priority**: forcing which uplink becomes the root port, deciding which of two parallel links gets blocked, and understanding which switch each command actually has an effect on (spoiler: port-priority is set on the upstream side, not where you'd expect).
 
 After that, we'll protect what we built with **PortFast**, **BPDU Guard** and **Root Guard**, and eventually move to Rapid PVST+.
