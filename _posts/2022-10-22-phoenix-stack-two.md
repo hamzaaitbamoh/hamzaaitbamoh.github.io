@@ -75,7 +75,7 @@ Let’s print that sucker
 
 Tbh I don’t know if `0x0d0a090a` has been added at the end of those As, since I don’t want to convert `0x0d0a090a` to a string to make sure.
 
-Let’s test that anyways 😅
+Let’s test that anyways
 
 ![Untitled](/img/posts/stack2/Untitled%203.png)
 

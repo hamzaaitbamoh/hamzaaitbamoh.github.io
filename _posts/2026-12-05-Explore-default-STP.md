@@ -149,18 +149,18 @@ Now let's see if the switches agree.
 
 ![DSW1 show spanning-tree vlan 1](/img/posts/stp-1/dsw1_show_spa_vlan_1.png)
 
-- Root port: **Gi0/2**, cost 4. ✅
-- **Gi0/3** Alternate / Blocking, the second link to ASW1. ✅
-- Gi0/0, Gi0/1 (toward DSW2), Gi1/0 (ASW2), Gi1/1 (ASW3): Designated. ✅
+- Root port: **Gi0/2**, cost 4.
+- **Gi0/3** Alternate / Blocking, the second link to ASW1.
+- Gi0/0, Gi0/1 (toward DSW2), Gi1/0 (ASW2), Gi1/1 (ASW3): Designated.
 
 ### DSW2
 
 ![DSW2 show spanning-tree vlan 1](/img/posts/stp-1/dsw2_show_spa_vlan_1.png)
 
-- Root port: **Gi0/2**, cost 4. ✅
-- **Gi0/0, Gi0/1** blocked (both links to DSW1). ✅
-- **Gi0/3** blocked (link to ASW2). ✅
-- Gi1/0 toward ASW3: Designated. ✅
+- Root port: **Gi0/2**, cost 4.
+- **Gi0/0, Gi0/1** blocked (both links to DSW1).
+- **Gi0/3** blocked (link to ASW2).
+- Gi1/0 toward ASW3: Designated.
 
 DSW2 is the one that loses everywhere. Highest MAC in the lab, so every tie goes against it. Three of its uplinks are doing nothing.
 
@@ -168,9 +168,9 @@ DSW2 is the one that loses everywhere. Highest MAC in the lab, so every tie goes
 
 ![ASW2 show spanning-tree vlan 1](/img/posts/stp-1/asw2_show_spa_vlan_1.png)
 
-- Root port: **Gi0/3**, the direct link to ASW1. ✅
-- **Gi0/0** (to DSW1) blocked. ✅
-- Gi0/1 (to DSW2) Designated, because ASW2 beats DSW2 on BID. ✅
+- Root port: **Gi0/3**, the direct link to ASW1.
+- **Gi0/0** (to DSW1) blocked.
+- Gi0/1 (to DSW2) Designated, because ASW2 beats DSW2 on BID.
 
 That last one is a bit funny: an access switch being designated over a distribution switch on their shared link. Again, nobody decided that, the MAC addresses did.
 
@@ -178,8 +178,8 @@ That last one is a bit funny: an access switch being designated over a distribut
 
 ![ASW3 show spanning-tree vlan 1](/img/posts/stp-1/asw3_show_spa_vlan_1.png)
 
-- Root port: **Gi0/0** toward DSW1, root cost 8. ✅
-- **Gi0/1** toward DSW2 Alternate / Blocking. ✅
+- Root port: **Gi0/0** toward DSW1, root cost 8.
+- **Gi0/1** toward DSW2 Alternate / Blocking.
 
 Everything matches the prediction. Good. Now let's break something.
 

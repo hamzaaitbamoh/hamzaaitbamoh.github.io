@@ -70,7 +70,7 @@ Our task in this challenge is to simply change the variable `changeme`
 
 which means that the string `buffer` is above `changeme` in the stack
 
-Therefore if we could manage to write on the string `buffer` some string longer than 64 characters we can overwrite it and thus we will be writing on `changeme` because it’s bellow it 😎
+Therefore if we could manage to write on the string `buffer` some string longer than 64 characters we can overwrite it and thus we will be writing on `changeme` because it’s bellow it
 
 ok let’s try it with a string of 64 characters:
 
