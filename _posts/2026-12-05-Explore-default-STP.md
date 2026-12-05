@@ -263,6 +263,6 @@ None of this is a bug. It's what happens when you let STP decide everything by i
 
 ## Next up
 
-In Part 2, I'll start taking control: moving the root bridge where it belongs (on the distribution layer), setting a secondary root, and looking at how that changes the tree and the traffic paths in this same lab. After that, we'll get into PortFast, BPDU Guard, Root Guard, and eventually Rapid PVST+ to get rid of those 30-second outages.
+In [Part 2]({% post_url 2026-12-05-Taking-control-of-the-root-bridge %}), I'll start taking control: moving the root bridge where it belongs (on the distribution layer), setting a secondary root, and looking at how that changes the tree and the traffic paths in this same lab. After that, we'll get into PortFast, BPDU Guard, Root Guard, and eventually Rapid PVST+ to get rid of those 30-second outages.
 
 If you've ever had a network that "goes down every time we touch it," stick around. There's a good chance STP is part of the story.
