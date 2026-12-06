@@ -435,7 +435,7 @@ So after this, for VLAN 10 for example:
 | DSW2 | 28672 | 28682 |
 | ASWs | 32768 | 32778 |
 
-One thing to keep in mind: the macro runs **once**. It calculates a value when you type the command and writes it into the config as a regular priority. It doesn't watch the network afterwards. If someone later plugs in a switch with priority 4096, it'll take over the root role and your "primary" won't fight back. That's why a lot of people prefer setting the value explicitly (`spanning-tree vlan 10 priority 24576`) so they know exactly what's in the config. And it's also why Root Guard exists, but that's for a later part.
+One thing to keep in mind: the macro runs **once**. It calculates a value when you type the command and writes it into the config as a regular priority. It doesn't watch the network afterwards. If someone later plugs in a switch with priority 4096, it'll take over the root role and your "primary" won't fight back. That's why a lot of people prefer setting the value explicitly (`spanning-tree vlan 10 priority 24576`) so they know exactly what's in the config. And it's also why Root Guard exists (more on that in [Part 4](#part-4)).
 
 #### Checking the root per VLAN
 
@@ -925,7 +925,7 @@ With automatic recovery, the switch tries the port again after 5 minutes. If the
 
 #### A word on Root Guard
 
-BPDU Guard protects ports where *nothing* should send BPDUs. **Root Guard** is for ports where BPDUs are fine, but a better root is not: typically the distribution switch ports facing the access layer. If a BPDU claiming a better root shows up on such a port, the port goes into a "root-inconsistent" state instead of letting the root move. After all the work in Part 2 to put the roots on DSW1 and DSW2, that's the feature that keeps them there. I'll lab it properly in a later part.
+BPDU Guard protects ports where *nothing* should send BPDUs. **Root Guard** is for ports where BPDUs are fine, but a better root is not: typically the distribution switch ports facing the access layer. If a BPDU claiming a better root shows up on such a port, the port goes into a "root-inconsistent" state instead of letting the root move. After all the work in Part 2 to put the roots on DSW1 and DSW2, that's the feature that keeps them there.
 
 ---
 
@@ -1048,10 +1048,17 @@ And from a user's point of view, here's a continuous ping from PC1 to PC5 while 
 - **Run Rapid PVST+ on every switch.** One switch left in classic mode drags its links back to 30-second convergence.
 - **RSTP doesn't change the tree, it changes the speed.** Everything from Parts 1 to 3 (root placement, costs, priorities) still applies.
 
-Looking back at the client: if I had to pick the three things that matter most in a network like theirs, it would be these. Put the root where it belongs. Mark every user port as edge with BPDU Guard. Run Rapid PVST+ everywhere. None of them is complicated, but together they're the difference between a network that falls over every time someone touches it and one that barely notices.
-
 ---
 
-## What's next
+## Wrapping up
 
-Remember those parallel links between DSW1 and DSW2, and between DSW1 and ASW1? Even with everything tuned, STP still blocks one of each pair, so half the bandwidth sits there doing nothing. In a future post, I'll look at **EtherChannel and STP**: bundling those links so STP sees a single logical link, both cables carry traffic, and losing one of them doesn't trigger a topology change at all.
+We started with a network where STP made every decision on its own: an access switch as root, the link between the two distribution switches blocked, and 30 seconds of outage every time something moved. From there:
+
+1. **[Part 1](#part-1)**: we watched what default STP decides, and why it's rarely what you want.
+2. **[Part 2](#part-2)**: we put the root on the distribution layer, added a secondary, and split the VLANs between DSW1 and DSW2 so every uplink carries traffic.
+3. **[Part 3](#part-3)**: we bent the paths with cost and port priority, and saw how one small change can push traffic somewhere you didn't expect.
+4. **[Part 4](#part-4)**: we made the edge fast and safe with PortFast and BPDU Guard, then swapped timers for negotiation with Rapid PVST+. The same failure went from about 30 seconds of outage to a single lost ping.
+
+Looking back at the client: if I had to pick the three things that matter most in a network like theirs, it would be these. Put the root where it belongs. Mark every user port as edge with BPDU Guard. Run Rapid PVST+ everywhere. None of them is complicated, but together they're the difference between a network that falls over every time someone touches it and one that barely notices.
+
+STP isn't exciting, and that's the point. Once it's configured on purpose instead of left on defaults, you stop noticing it. That's exactly how a Layer 2 network should feel.
