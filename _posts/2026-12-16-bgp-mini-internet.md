@@ -60,7 +60,7 @@ Each company's network is simulated with a loopback (Loopback100) carrying its /
 
 ## Step 1: eBGP, talking to the neighbours
 
-BGP doesn't discover neighbours on its own. Every session is configured by hand, and a router only advertises what you explicitly tell it to. Here's the VICTIM:
+BGP doesn't discover neighbours on its own. Every session is configured by hand, and a router only originates the prefixes you explicitly tell it to. Routes it learns from neighbours are passed on automatically. Here's the VICTIM:
 
 ```
 interface Loopback0
@@ -198,7 +198,7 @@ And now ARR knows every route, so the traffic gets through:
 
 AS path `300 200 100`, and every hop is visible: B1 (172.16.**35**.1), A2 (172.16.**23**.1), ARR (10.2.**23**.2, which now answers), A1 (10.2.**13**.1), and finally the VICTIM (172.16.**12**.1).
 
-> Side note for data center folks: this is exactly what the spine does in a VXLAN EVPN fabric. Each leaf has one iBGP session to the spines, and the spines reflect routes between leaves.
+> Side note for data center folks: this is exactly what the spine does in a [VXLAN EVPN fabric]({{ site.baseurl }}{% post_url 2026-12-10-vxlan-part1 %}). Each leaf has one iBGP session to the spines, and the spines reflect routes between leaves.
 
 ---
 
